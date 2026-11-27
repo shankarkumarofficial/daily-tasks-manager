@@ -1,0 +1,61 @@
+<html>
+<head>
+    <title>My To Do List</title>
+</head>
+
+<body align="center" bgcolor="lightblue">
+
+    <h2>My To Do List</h2>
+
+    <input type="text" id="task" placeholder="Enter Task">
+
+    <button onclick="addTask()">Add</button>
+
+    <h3>My Tasks</h3>
+
+    <ul id="list"></ul>
+
+    <p id="count">Total Tasks: 0</p>
+
+    <button onclick="clearAll()">Clear All</button>
+
+    <script>
+
+        function addTask() {
+
+            var task = document.getElementById("task").value;
+
+            if (task == "") {
+                alert("Enter a Task");
+            }
+            else {
+                var li = document.createElement("li");
+
+                li.innerHTML = task;
+
+                document.getElementById("list").appendChild(li);
+
+                document.getElementById("task").value = "";
+
+                updateCount();
+            }
+        }
+
+        function updateCount() {
+
+            var total = document.getElementById("list").children.length;
+
+            document.getElementById("count").innerHTML = "Total Tasks: " + total;
+        }
+
+        function clearAll() {
+
+            document.getElementById("list").innerHTML = "";
+
+            updateCount();
+        }
+
+    </script>
+
+</body>
+</html>
